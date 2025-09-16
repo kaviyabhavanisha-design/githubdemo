@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Feedback </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 600px;
+    }
+    h2 { text-align: center; margin-bottom: 20px; }
+    .field { margin-bottom: 12px; }
+    label { display:block; margin-bottom:6px; font-weight:600; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover { background: #0056b3; }
+    .success {
+      color: green;
+      font-weight: bold;
+      margin-top: 10px;
+      text-align: center;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Student Feedback</h2>
+    <form id="feedbackForm">
+      <div class="field">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" required>
+      </div>
+
+      <div class="field">
+        <label for="roll">Roll No *</label>
+        <input type="text" id="roll" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email *</label>
+        <input type="email" id="email" required>
+      </div>
+
+      <div class="field">
+        <label for="course">Course *</label>
+        <select id="course" required>
+          <option value="">-- Select Course --</option>
+          <option>computer Science</option>
+          <option>information tech</option>
+          <option>electrical and electrical</option>
+          <option>cyber security</option>
+          <option>AI machine leaning</option>
+          <option>data Science</option>
+          <option>mechanical</option>
+          <option>ECE</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="rating">Rating (1–5) *</label>
+        <select id="rating" required>
+          <option value="">-- Select Rating --</option>
+          <option value="1">1 - Poor</option>
+          <option value="2">2 - Fair</option>
+          <option value="3">3 - Good</option>
+          <option value="4">4 - Very Good</option>
+          <option value="5">5 - Excellent</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="comments">Comments</label>
+        <textarea id="comments" maxlength="500"></textarea>
+      </div>
+
+      <button type="submit">Submit Feedback</button>
+      <div class="success" id="successMsg">✅ Feedback submitted successfully!</div>
+    </form>
+  </div>
+  <!-- Firebase v8 SDK -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script>
+  // Your Firebase config
+  const firebaseConfig = {
+    apiKey: "AIzaSyB8gof2iIIB54_j7UbqYPmP3wbP0_FZmHs",
+    authDomain: "college-student-8c24b.firebaseapp.com",
+    databaseURL: "https://college-student-8c24b-default-rtdb.firebaseio.com",
+    projectId: "college-student-8c24b",
+    storageBucket: "college-student-8c24b.firebasestorage.app",
+    messagingSenderId: "422759421775",
+    appId: "1:422759421775:web:4cc77d9fe2488897f6973a",
+    measurementId: "G-ZD10MYVX5G"
+  };
+
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  // Example: write feedback
+  document.getElementById("feedbackForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const roll = document.getElementById("roll").value;
+    const email = document.getElementById("email").value;
+    const course = document.getElementById("course").value;
+    const rating = document.getElementById("rating").value;
+    const comments = document.getElementById("comments").value;
+
+    db.ref("feedback").push({
+      name: name,
+      roll: roll,
+      email: email,
+      course: course,
+      rating: rating,
+      comments: comments,
+      timestamp: new Date().toISOString()
+    })
+    .then(() => {
+      document.getElementById("successMsg").style.display = "block";
+      document.getElementById("feedbackForm").reset();
+    })
+    .catch(error => {
+      alert("Error: " + error.message);
+    });
+  });
+</script>
+
+
+  
+</body>
+</html>
